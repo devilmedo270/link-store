@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Link-Store Dashboard</title>
+
+<link rel="stylesheet" href="css/root.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+<h1 class="logo">Link-Store Admin</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">Cart</a>
+<button onclick="logout()" class="btn">
+Logout
+</button>
+</nav>
+</header>
+
+
+<section class="admin-container">
+
+<h2>Add New Phone</h2>
+
+<input id="name" placeholder="Phone Name">
+
+<input id="brand" placeholder="Brand">
+
+<input id="price" placeholder="Price">
+
+<input type="file" id="image">
+
+<button onclick="addProduct()" class="btn">
+Add Product
+</button>
+
+</section>
+
+
+<section class="products">
+
+<h2>All Products</h2>
+
+<div id="admin-products" class="product-grid"></div>
+
+</section>
+
+
+
+<script>
+
+    if(localStorage.getItem("admin") !== "true"){
+
+window.location.href="admin-login.html"
+
+}
+
+let products = JSON.parse(localStorage.getItem("products")) || []
+
+
+function saveProducts(){
+localStorage.setItem("products", JSON.stringify(products))
+}
+
+
+function renderProducts(){
+
+const container = document.getElementById("admin-products")
+
+container.innerHTML=""
+
+products.forEach((product,index)=>{
+
+container.innerHTML += `
+
+<div class="product-card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>${product.brand}</p>
+
+<p class="price">${product.price} EGP</p>
+
+<button onclick="editProduct(${index})" class="btn">
+Edit
+</button>
+
+<button onclick="deleteProduct(${index})" class="btn">
+Delete
+</button>
+
+</div>
+
+`
+
+})
+
+}
+
+
+function addProduct(){
+
+const name = document.getElementById("name").value
+const brand = document.getElementById("brand").value
+const price = document.getElementById("price").value
+const file = document.getElementById("image").files[0]
+
+const reader = new FileReader()
+
+reader.onload = function(){
+
+const newProduct = {
+
+id: Date.now(),
+name,
+brand,
+price,
+image: reader.result
+
+}
+
+products.push(newProduct)
+
+saveProducts()
+
+renderProducts()
+
+}
+
+reader.readAsDataURL(file)
+
+}
+
+
+function deleteProduct(index){
+
+products.splice(index,1)
+
+saveProducts()
+
+renderProducts()
+
+}
+
+
+function editProduct(index){
+
+const newName = prompt("New Name",products[index].name)
+const newPrice = prompt("New Price",products[index].price)
+
+products[index].name = newName
+products[index].price = newPrice
+
+saveProducts()
+
+renderProducts()
+
+}
+
+
+renderProducts()
+
+</script>
+
+</body>
+</html>

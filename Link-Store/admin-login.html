@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<link rel="stylesheet" href="css/root.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<h2>Admin Login</h2>
+
+<form id="loginForm">
+
+<input id="username" placeholder="Username" required>
+
+<input id="password" type="password" placeholder="Password" required>
+
+<button type="submit" class="btn">
+Login
+</button>
+
+</form>
+
+</div>
+
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+const user = document.getElementById("username").value
+const pass = document.getElementById("password").value
+
+if(user === "admin" && pass === "1234"){
+
+localStorage.setItem("admin","true")
+
+window.location.href="dashboard.html"
+
+}else{
+
+alert("Wrong Username or Password")
+
+}
+
+})
+
+</script>
+
+</body>
+
+</html>

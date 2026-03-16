@@ -1,0 +1,82 @@
+/* css/dashboard.css - ستايل لوحة التحكم */
+
+.admin-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* ستايل قائمة المنتجات في الإدارة */
+.admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #0f172a;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.delete-btn {
+    background: var(--danger);
+    padding: 8px 15px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+.admin-container{
+
+max-width:500px;
+margin:auto;
+padding:40px;
+
+}
+
+.admin-container input{
+
+width:100%;
+margin-bottom:15px;
+
+}
+
+.admin-container button{
+
+width:100%;
+
+}

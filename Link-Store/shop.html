@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Shop</title>
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/root.css">
+
+
+</head>
+
+<body>
+    <input type="text" id="search" placeholder="Search phones...">
+
+<h1>All Phones</h1>
+
+<select id="filter">
+
+<option value="all">All</option>
+<option value="samsung">Samsung</option>
+<option value="apple">Apple</option>
+<option value="xiaomi">Xiaomi</option>
+
+</select>
+
+<div id="product-list" class="product-grid"></div>
+
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<input type="text" id="searchBar" placeholder="ابحث هنا" onkeypress="enterKey(event)">
+<button onclick="checkSearch()">بحث</button>
+
+<script>
+const secretKeyword = "admin123"; // الكلمة السرية
+
+function checkSearch() {
+    const searchInput = document.getElementById('searchBar').value.trim().toLowerCase();
+    
+    if(searchInput === secretKeyword.toLowerCase()) {
+        window.location.href = "admin-login.html"; // رابط صفحة الادمن
+    } else {
+        alert("لا توجد نتائج لهذه الكلمة.");
+    }
+}
+
+// تشغيل نفس الكود لو ضغطت Enter
+function enterKey(e) {
+    if (e.key === 'Enter') {
+        checkSearch();
+    }
+}
+</script>
+</body>
+
+</html>

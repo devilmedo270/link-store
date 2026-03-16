@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Link-Store Cart</title>
+
+<link rel="stylesheet" href="css/root.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<h1 class="logo">Link-Store</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">Cart</a>
+</nav>
+
+</header>
+
+
+<section class="products">
+
+<h2>Your Cart</h2>
+
+<div id="cart-items" class="product-grid"></div>
+
+<h2 id="total"></h2>
+
+<br>
+
+<a href="checkout.html">
+<button class="btn">Checkout</button>
+</a>
+
+</section>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+const container = document.getElementById("cart-items")
+
+let total = 0
+
+
+function saveCart(){
+
+localStorage.setItem("cart", JSON.stringify(cart))
+
+}
+
+
+function renderCart(){
+
+container.innerHTML=""
+
+total = 0
+
+cart.forEach((item,index)=>{
+
+total += Number(item.price)
+
+container.innerHTML += `
+
+<div class="product-card">
+
+<img src="${item.image}">
+
+<h3>${item.name}</h3>
+
+<p class="price">${item.price} EGP</p>
+
+<button onclick="removeItem(${index})" class="btn">
+Remove
+</button>
+
+</div>
+
+`
+
+})
+
+document.getElementById("total").innerText = "Total: " + total + " EGP"
+
+}
+
+
+function removeItem(index){
+
+cart.splice(index,1)
+
+saveCart()
+
+renderCart()
+
+}
+
+
+renderCart()
+
+</script>
+
+</body>
+
+</html>
